@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CarterPCs: Tech City — Creator Life</title>
+  <meta name="description" content="CarterPCs presents Tech City: Creator Life — the ultimate tech creator simulator. Build your channel from 0 to 100 million subscribers!"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/game.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════ VIDEO INTRO ═══════════════════ -->
+<div id="screen-video-intro" class="video-intro-screen">
+  <video id="intro-video" class="intro-video" playsinline preload="auto">
+    <source src="video.mp4" type="video/mp4"/>
+  </video>
+  <!-- Overlay gradient -->
+  <div class="intro-overlay"></div>
+  <!-- CarterPCs watermark -->
+  <div class="intro-brand">
+    <div class="ib-logo">🏙️</div>
+    <div>
+      <div class="ib-made">A CARTERPCS EXPERIENCE</div>
+      <div class="ib-title">Tech City: Creator Life</div>
+    </div>
+  </div>
+  <!-- Big centered play button -->
+  <div id="intro-play-btn" class="intro-play-btn" onclick="Game._playIntro()">
+    <div class="intro-play-icon">▶</div>
+  </div>
+  <!-- Skip button (hidden until playing) -->
+  <button id="btn-skip-intro" class="intro-skip hidden" onclick="Game._skipIntro()">Skip ▶</button>
+  <!-- Progress bar -->
+  <div class="intro-progress-wrap">
+    <div id="intro-progress-bar" class="intro-progress-bar"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ NAME SCREEN ═══════════════════ -->
+<div id="screen-name" class="screen hidden">
+  <canvas id="name-bg-canvas"></canvas>
+  <div class="name-card">
+    <div class="name-logo">
+      <div class="carter-badge-small">A CarterPCs Game</div>
+      <div class="name-logo-icon">🏙️</div>
+      <h1 class="name-logo-text">TECH CITY</h1>
+      <p class="name-logo-sub">Creator Life</p>
+    </div>
+    <div class="name-form">
+      <label class="name-label">What's your creator name?</label>
+      <input id="name-input" class="name-input" type="text" placeholder="e.g. TechBeast99" maxlength="20" autocomplete="off"/>
+      <div id="name-error" class="name-error hidden">Please enter a name (2–20 characters)</div>
+      <button id="btn-enter-city" class="name-btn">
+        <span>Enter Tech City</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+    <div class="name-tagline">Can you beat CarterPCs to the top? 👀</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MENU SCREEN ═══════════════════ -->
+<div id="screen-menu" class="screen hidden">
+  <canvas id="menu-bg-canvas"></canvas>
+  <div class="menu-hud-top">
+    <div id="menu-player-badge" class="menu-player-badge">
+      <span class="mpb-avatar">👤</span>
+      <div class="mpb-info">
+        <div id="menu-player-name" class="mpb-name">Player</div>
+        <div id="menu-player-level" class="mpb-level">Level 1 · Starter</div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-center">
+    <div class="menu-logo">
+      <!-- CarterPCs branding -->
+      <div class="carter-presents-badge">CarterPCs Presents</div>
+      <div class="menu-logo-city">🏙️</div>
+      <h1 class="menu-title">TECH CITY</h1>
+      <p class="menu-subtitle">Creator Life</p>
+      <div class="carter-tagline">"Can YOU become bigger than me?"</div>
+    </div>
+    <div class="menu-buttons">
+      <button id="btn-play" class="menu-btn menu-btn-primary">
+        <span class="mb-icon">🚀</span> New Game
+      </button>
+      <button id="btn-continue" class="menu-btn menu-btn-secondary hidden">
+        <span class="mb-icon">▶️</span> Continue
+      </button>
+      <button id="btn-leaderboard-menu" class="menu-btn menu-btn-outline">
+        <span class="mb-icon">🏆</span> Leaderboard
+      </button>
+      <button id="btn-achievements-menu" class="menu-btn menu-btn-outline">
+        <span class="mb-icon">🎖️</span> Achievements
+      </button>
+    </div>
+    <div class="menu-version" id="menu-version" onclick="Game._adminClick()">v2.0 · Tech City: Creator Life</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ GAME SCREEN ═══════════════════ -->
+<div id="screen-game" class="screen hidden">
+
+  <!-- TOP HEADER -->
+  <header class="game-header">
+    <div class="gh-left">
+      <div id="game-time-display" class="time-pill">
+        <span id="time-icon">☀️</span>
+        <span id="game-time">9:00 AM</span>
+        <span id="game-day">Day 1</span>
+      </div>
+      <button id="btn-skip-day" onclick="Game._skipDay()" class="skip-day-btn" title="Skip to next day">
+        ⏭ Skip Day
+      </button>
+    </div>
+    <div class="gh-center">
+      <div class="stat-chip chip-subs">
+        <span>👥</span><span id="h-subs">0</span>
+      </div>
+      <div class="stat-chip chip-money">
+        <span>💎</span><span id="h-money">$200</span>
+      </div>
+      <div class="stat-chip chip-xp">
+        <span>⚡</span><span id="h-xp">0 XP</span>
+      </div>
+      <div class="stat-chip chip-rep">
+        <span>⭐</span><span id="h-rep">50 Rep</span>
+      </div>
+      <div class="stat-chip chip-hype" title="Hype Meter — cover trending stories to boost it!">
+        <div class="hype-chip-row"><span>🔥</span><div class="hype-mini-bar"><div id="h-hype-bar" class="hype-mini-fill" style="width:0%"></div></div><span id="h-hype">0</span></div>
+        <div class="hype-chip-label">HYPE</div>
+      </div>
+    </div>
+    <div class="gh-right">
+      <div id="header-player-name" class="header-name">Player</div>
+      <div id="header-delivery-dot" class="delivery-dot hidden" title="Deliveries waiting!"></div>
+      <button id="btn-header-ach" class="icon-btn" title="Achievements">🎖️</button>
+      <button id="btn-admin-open" class="icon-btn" title="Developer Panel" onclick="Game._openAdminPanel()" style="opacity:0.35;font-size:0.7rem">⚙️</button>
+    </div>
+  </header>
+
+  <!-- HYPE BAR STRIP -->
+  <div class="hype-bar-strip"><div id="hype-bar-fill" class="hype-bar-fill" style="width:0%"></div></div>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">LIVE</div>
+    <div class="ticker-track"><div id="ticker-inner" class="ticker-inner">Loading news...</div></div>
+  </div>
+
+  <!-- TAB PANELS -->
+  <main class="game-main">
+
+    <!-- MAP TAB -->
+    <div id="tab-map" class="tab-panel active">
+      <!-- Carter Challenge (shown at top of map) -->
+      <div id="carter-challenge-card" class="carter-challenge-card hidden">
+        <div class="ccc-header">
+          <div class="ccc-carter-ava">🏡</div>
+          <div>
+            <div class="ccc-name">CarterPCs</div>
+            <div class="ccc-quote" id="ccc-quote">Loading challenge...</div>
+          </div>
+        </div>
+        <div class="ccc-challenge">
+          <div class="ccc-ch-icon" id="ccc-icon">📹</div>
+          <div class="ccc-ch-title" id="ccc-title">Challenge</div>
+          <div class="ccc-ch-desc" id="ccc-desc">Description</div>
+          <div class="ccc-progress">
+            <div class="ccc-prog-bar-wrap"><div class="ccc-prog-bar" id="ccc-prog-bar" style="width:0%"></div></div>
+            <span class="ccc-prog-text" id="ccc-prog-text">0%</span>
+          </div>
+        </div>
+        <div class="ccc-reward">
+          Reward: <span class="ccc-reward-badge" id="ccc-reward-badge">...</span>
+        </div>
+      </div>
+
+      <div class="map-container" id="map-container">
+        <canvas id="city-canvas"></canvas>
+
+        <!-- Map overlay controls -->
+        <div class="map-controls">
+          <button class="map-ctrl-btn" id="btn-zoom-in" title="Zoom In">+</button>
+          <button class="map-ctrl-btn" id="btn-zoom-out" title="Zoom Out">−</button>
+          <button class="map-ctrl-btn" id="btn-reset-cam" title="Reset View">⌂</button>
+          <button class="map-ctrl-btn" id="btn-toggle-night" title="Day/Night">🌙</button>
+        </div>
+
+        <!-- Hover tooltip -->
+        <div id="loc-tooltip" class="loc-tooltip hidden">
+          <span id="lt-icon">📍</span>
+          <div>
+            <div id="lt-name" class="lt-name">Location</div>
+            <div class="lt-hint">Click to visit</div>
+          </div>
+        </div>
+
+        <!-- Location quick-access bar -->
+        <div class="loc-bar">
+          <div class="loc-bar-title">LOCATIONS</div>
+          <div class="loc-bar-scroll" id="loc-bar-scroll"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDIO TAB -->
+    <div id="tab-studio" class="tab-panel hidden">
+      <div class="studio-scene" id="studio-scene">
+        <div class="ss-bg" id="ss-bg"></div>
+        <div class="ss-lights">
+          <div class="ss-light left" id="ss-light-l"></div>
+          <div class="ss-light right" id="ss-light-r"></div>
+        </div>
+        <!-- 3D desk illustration -->
+        <div class="studio-desk">
+          <div class="desk-monitor" id="desk-monitor">
+            <div class="monitor-screen">
+              <div id="monitor-content" class="monitor-content">
+                <div class="mc-idle">
+                  <div style="font-size:2rem">🎬</div>
+                  <div>Ready to Record</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="desk-mic">🎙️</div>
+          <div class="desk-camera">📷</div>
+          <div class="desk-surface"></div>
+        </div>
+        <div id="ss-live-badge" class="live-badge hidden">● LIVE</div>
+      </div>
+
+      <div class="studio-panel">
+        <!-- Current story card -->
+        <div id="current-story-card" class="current-story-card hidden">
+          <div class="csc-label">CURRENT STORY</div>
+          <div id="csc-headline" class="csc-headline">—</div>
+          <div id="csc-research" class="csc-research"></div>
+        </div>
+
+        <!-- Channel stats -->
+        <div class="studio-grid">
+          <div class="studio-stat-card">
+            <div class="ssc-icon">👥</div>
+            <div id="sc-subs" class="ssc-val">0</div>
+            <div class="ssc-label">Subscribers</div>
+          </div>
+          <div class="studio-stat-card">
+            <div class="ssc-icon">🎬</div>
+            <div id="sc-videos" class="ssc-val">0</div>
+            <div class="ssc-label">Videos</div>
+          </div>
+          <div class="studio-stat-card">
+            <div class="ssc-icon">👁️</div>
+            <div id="sc-views" class="ssc-val">0</div>
+            <div class="ssc-label">Total Views</div>
+          </div>
+          <div class="studio-stat-card">
+            <div class="ssc-icon">⭐</div>
+            <div id="sc-rep" class="ssc-val">50</div>
+            <div class="ssc-label">Reputation</div>
+          </div>
+        </div>
+
+        <!-- Milestone bar -->
+        <div class="milestone-bar-card">
+          <div class="mbc-header">
+            <span id="mbc-title">Milestone: 1K Subs</span>
+            <span id="mbc-pct">0%</span>
+          </div>
+          <div class="mbc-bar-wrap"><div id="mbc-bar" class="mbc-bar" style="width:0%"></div></div>
+          <div id="mbc-hint" class="mbc-hint">0 / 1,000 subscribers</div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="studio-actions">
+          <button id="btn-record" class="action-btn btn-record">
+            <span class="ab-icon">🔴</span>
+            <div class="ab-text">
+              <div class="ab-title">Record Video</div>
+              <div class="ab-sub" id="record-sub-text">Pick a story first</div>
+            </div>
+          </button>
+          <button id="btn-go-news" class="action-btn btn-news-go">
+            <span class="ab-icon">📡</span>
+            <div class="ab-text">
+              <div class="ab-title">Find Story</div>
+              <div class="ab-sub">Browse breaking news</div>
+            </div>
+          </button>
+        </div>
+        <div class="studio-actions-row2">
+          <button id="btn-livestream" class="btn-livestream">
+            <span class="ab-icon">📺</span>
+            <div class="ab-text">
+              <div class="ab-title">Livestream</div>
+              <div class="ab-sub">Earn donations live</div>
+            </div>
+          </button>
+          <button id="btn-order-products" class="action-btn btn-news-go" style="border-color:rgba(249,115,22,0.2);background:linear-gradient(135deg,rgba(249,115,22,0.1),rgba(245,158,11,0.06))">
+            <span class="ab-icon">📦</span>
+            <div class="ab-text">
+              <div class="ab-title">Order Products</div>
+              <div class="ab-sub">Review &amp; earn affiliate</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Equipment -->
+        <div class="equip-section">
+          <div class="section-title">Your Equipment</div>
+          <div id="equip-list" class="equip-list"></div>
+        </div>
+
+        <!-- Income Breakdown -->
+        <div class="income-card">
+          <div class="income-header">💰 INCOME STREAMS</div>
+          <div class="income-row"><span class="income-label">📹 Ad Revenue</span><span class="income-value" id="inc-ads">$0/day</span></div>
+          <div class="income-row"><span class="income-label">💼 Sponsorships</span><span class="income-value" id="inc-sponsor">$0</span></div>
+          <div class="income-row"><span class="income-label">💲 Affiliate</span><span class="income-value" id="inc-affiliate">$0</span></div>
+          <div class="income-row"><span class="income-label">📺 Livestreams</span><span class="income-value" id="inc-live">$0</span></div>
+          <div class="income-row"><span class="income-label">👕 Merch</span><span class="income-value" id="inc-merch">$0/day</span></div>
+        </div>
+
+        <!-- Deliveries -->
+        <div id="deliveries-section" class="delivery-card hidden">
+          <div class="income-header">📦 DELIVERIES &amp; REVIEWS</div>
+          <div id="deliveries-list"></div>
+        </div>
+
+        <!-- Merch -->
+        <div id="merch-section" class="merch-card hidden">
+          <div class="income-header">👕 YOUR MERCH STORE</div>
+          <div id="merch-list"></div>
+        </div>
+
+        <!-- Theme picker -->
+        <div class="theme-section">
+          <div class="section-title">Studio Theme</div>
+          <div id="theme-grid" class="theme-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWS TAB -->
+    <div id="tab-news" class="tab-panel hidden">
+      <div class="news-layout">
+        <!-- Left: Breaking stories -->
+        <div class="news-left">
+          <div class="news-section-header">
+            <span class="nsh-dot"></span>
+            <span class="nsh-title">BREAKING NEWS</span>
+          </div>
+          <div id="breaking-list" class="breaking-list"></div>
+        </div>
+
+        <!-- Right: Featured + Trending -->
+        <div class="news-right">
+          <div class="featured-leak" id="featured-leak">
+            <div class="fl-eyebrow"><span id="fl-tag" class="fl-tag">EXCLUSIVE</span><span class="fl-badge">HOT 🔥</span></div>
+            <div id="fl-title" class="fl-title">Loading...</div>
+            <div id="fl-desc" class="fl-desc">—</div>
+            <button id="btn-cover-featured" class="fl-btn">Cover This Story →</button>
+          </div>
+
+          <div class="trending-card">
+            <div class="tc-title">🔥 Trending Now</div>
+            <div id="trending-board" class="trending-board"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORE TAB -->
+    <div id="tab-store" class="tab-panel hidden">
+      <div class="store-header">
+        <div class="store-budget-info">
+          <span style="font-size:0.85rem;color:#888">Your Budget</span>
+          <span id="store-budget" class="store-budget-val">$200</span>
+        </div>
+        <div class="store-cats" id="store-cats">
+          <button class="sc-btn active" data-cat="all">All</button>
+          <button class="sc-btn" data-cat="pc">PC</button>
+          <button class="sc-btn" data-cat="camera">Camera</button>
+          <button class="sc-btn" data-cat="mic">Mic</button>
+          <button class="sc-btn" data-cat="lighting">Lighting</button>
+          <button class="sc-btn" data-cat="studio">Studio</button>
+          <button class="sc-btn" data-cat="phone">Phone</button>
+        </div>
+      </div>
+      <div id="shop-grid" class="shop-grid"></div>
+    </div>
+
+    <!-- SOCIAL / LEADERBOARD TAB -->
+    <div id="tab-social" class="tab-panel hidden">
+      <!-- Player profile -->
+      <div class="profile-card">
+        <div class="pc-avatar">👤</div>
+        <div class="pc-info">
+          <div id="pc-name" class="pc-name">Player</div>
+          <div id="pc-rank-badge" class="pc-rank-badge">STARTER</div>
+        </div>
+        <div class="pc-stats">
+          <div class="pcs-stat"><div id="pcs-subs" class="pcs-val">0</div><div class="pcs-lbl">Subs</div></div>
+          <div class="pcs-stat"><div id="pcs-videos" class="pcs-val">0</div><div class="pcs-lbl">Videos</div></div>
+          <div class="pcs-stat"><div id="pcs-views" class="pcs-val">0</div><div class="pcs-lbl">Views</div></div>
+          <div class="pcs-stat"><div id="pcs-money" class="pcs-val">$200</div><div class="pcs-lbl">Earned</div></div>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-label"><span id="xp-lvl-label">Level 1</span><span id="xp-bar-text">0 / 100 XP</span></div>
+          <div class="xp-bar-bg"><div id="xp-bar" class="xp-bar-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="leaderboard-section">
+        <div class="lb-section-header">
+          <span class="lb-title-icon">🏆</span>
+          <span class="lb-title-text">Global Leaderboard</span>
+          <span id="lb-your-rank" class="lb-your-rank">#—</span>
+        </div>
+        <div id="leaderboard-list" class="leaderboard-list"></div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="social-ach-section">
+        <div class="social-ach-header">
+          <span>🎖️ Achievements</span>
+          <button id="btn-all-ach" class="see-all-btn">See All</button>
+        </div>
+        <div id="ach-quick-list" class="ach-quick-list"></div>
+      </div>
+
+      <!-- Daily rewards -->
+      <div class="daily-section">
+        <div class="daily-header">🎁 Daily Rewards</div>
+        <div id="daily-rewards" class="daily-rewards"></div>
+      </div>
+    </div>
+
+  </main><!-- /game-main -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-map" data-tab="map">
+      <span class="nb-icon">🗺️</span>
+      <span class="nb-label">City</span>
+    </button>
+    <button class="nav-btn" id="nav-studio" data-tab="studio">
+      <span class="nb-icon">🎬</span>
+      <span class="nb-label">Studio</span>
+    </button>
+    <button class="nav-btn" id="nav-news" data-tab="news">
+      <span class="nb-icon">📡</span>
+      <span class="nb-label">News</span>
+      <span id="news-badge" class="nav-badge hidden">!</span>
+    </button>
+    <button class="nav-btn" id="nav-store" data-tab="store">
+      <span class="nb-icon">🛒</span>
+      <span class="nb-label">Store</span>
+      <span id="store-badge" class="nav-badge hidden">!</span>
+    </button>
+    <button class="nav-btn" id="nav-social" data-tab="social">
+      <span class="nb-icon">🏆</span>
+      <span class="nb-label">Social</span>
+    </button>
+  </nav>
+
+</div><!-- /screen-game -->
+
+<!-- ═══════════════════ MODAL OVERLAY ═══════════════════ -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="handleOverlayClick(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ POPUPS ═══════════════════ -->
+<div id="toast-container" class="toast-container"></div>
+
+<div id="ach-popup" class="ach-popup hidden">
+  <div class="ap-inner">
+    <div class="ap-glow"></div>
+    <div id="ap-icon" class="ap-icon">🏆</div>
+    <div class="ap-text">
+      <div class="ap-eyebrow">Achievement Unlocked!</div>
+      <div id="ap-title" class="ap-title">Title</div>
+    </div>
+  </div>
+</div>
+
+<div id="xp-popup" class="float-popup xp-pop hidden">+<span id="xp-pop-val">0</span> XP</div>
+<div id="money-popup" class="float-popup money-pop hidden">+$<span id="money-pop-val">0</span></div>
+
+<!-- Victory -->
+<div id="overlay-victory" class="overlay-victory hidden">
+  <div class="victory-card">
+    <div class="vc-trophy">🏆</div>
+    <h2 class="vc-title">1 MILLION!</h2>
+    <p class="vc-sub">You're the biggest tech creator in the city!</p>
+    <div id="victory-stats" class="victory-stats"></div>
+    <button id="btn-play-again" class="vc-btn">Play Again</button>
+  </div>
+</div>
+
+<canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+<!-- ═══════════════════ ADMIN CODE PANEL ═══════════════════ -->
+<div id="admin-overlay" class="admin-overlay hidden">
+  <div class="admin-panel">
+    <!-- Header -->
+    <div class="adm-header">
+      <div class="adm-logo">⚙️</div>
+      <div>
+        <div class="adm-title">Developer Panel</div>
+        <div class="adm-sub">Enter access code to continue</div>
+      </div>
+      <button class="adm-close" onclick="Game._closeAdminPanel()">✕</button>
+    </div>
+
+    <!-- Code display -->
+    <div class="adm-code-display">
+      <div id="adm-dots" class="adm-dots">
+        <div class="adm-dot" id="adm-d0"></div>
+        <div class="adm-dot" id="adm-d1"></div>
+        <div class="adm-dot" id="adm-d2"></div>
+        <div class="adm-dot" id="adm-d3"></div>
+      </div>
+      <div id="adm-status" class="adm-status">Enter 4-digit code</div>
+    </div>
+
+    <!-- Keypad -->
+    <div class="adm-keypad">
+      <button class="adm-key" onclick="Game._adminKey('1')">1</button>
+      <button class="adm-key" onclick="Game._adminKey('2')">2</button>
+      <button class="adm-key" onclick="Game._adminKey('3')">3</button>
+      <button class="adm-key" onclick="Game._adminKey('4')">4</button>
+      <button class="adm-key" onclick="Game._adminKey('5')">5</button>
+      <button class="adm-key" onclick="Game._adminKey('6')">6</button>
+      <button class="adm-key" onclick="Game._adminKey('7')">7</button>
+      <button class="adm-key" onclick="Game._adminKey('8')">8</button>
+      <button class="adm-key" onclick="Game._adminKey('9')">9</button>
+      <button class="adm-key adm-key-clear" onclick="Game._adminClear()">⌫</button>
+      <button class="adm-key" onclick="Game._adminKey('0')">0</button>
+      <button class="adm-key adm-key-enter" onclick="Game._adminSubmit()">↵</button>
+    </div>
+
+    <!-- Admin active panel (hidden until code correct) -->
+    <div id="adm-active-panel" class="adm-active-panel hidden">
+      <div class="adm-unlock-banner">
+        <span class="adm-unlock-icon">🔓</span>
+        <span class="adm-unlock-text">ADMIN MODE ACTIVE</span>
+      </div>
+      <div class="adm-cheat-grid">
+        <button class="adm-cheat-btn" onclick="Game._cheat_money()">
+          <span>💰</span><div>Max Money<div class="adm-cheat-sub">+$999,999,999</div></div>
+        </button>
+        <button class="adm-cheat-btn" onclick="Game._cheat_subs()">
+          <span>👥</span><div>50M Subs<div class="adm-cheat-sub">Instant legend</div></div>
+        </button>
+        <button class="adm-cheat-btn" onclick="Game._cheat_gear()">
+          <span>🖥️</span><div>Max Gear<div class="adm-cheat-sub">All equipment</div></div>
+        </button>
+        <button class="adm-cheat-btn" onclick="Game._cheat_xp()">
+          <span>⚡</span><div>Max Level<div class="adm-cheat-sub">Level 10 + XP</div></div>
+        </button>
+        <button class="adm-cheat-btn" onclick="Game._cheat_hype()">
+          <span>🔥</span><div>Max Hype<div class="adm-cheat-sub">100 Hype</div></div>
+        </button>
+        <button class="adm-cheat-btn adm-cheat-red" onclick="Game._cheat_reset()">
+          <span>🗑️</span><div>Reset Save<div class="adm-cheat-sub">Wipe all data</div></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCRIPTS (ORDER MATTERS) ═══════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/city3d.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tech-city-creator-life
+    env: static
+    staticPublishPath: .
+    buildCommand: ""
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=3600
+      - path: /video.mp4
+        name: Cache-Control
+        value: public, max-age=86400
